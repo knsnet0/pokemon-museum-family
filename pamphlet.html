@@ -677,7 +677,7 @@
       qrBox.appendChild(img);
     }
 
-    renderQr(defaultUrl);
+    renderQr(FAMILY_HTTPS_QR_URL);
     document.getElementById('update-qr-btn').addEventListener('click', () => {
       const val = inputEl.value.trim();
       if (val) renderQr(val);
