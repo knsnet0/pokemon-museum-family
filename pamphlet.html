@@ -657,20 +657,16 @@
       `;
     }).join('');
 
-    // QR코드 생성 (가족 HTTPS 접속 주소 기본 설정 + 직접 변경 가능)
-    const FAMILY_LAN_URL = 'https://352232bea188be.app.lhr.life/index.html';
-    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '[::]' || window.location.hostname === '192.168.1.4';
-    const defaultUrl = (window.location.origin.startsWith('https') && !isLocalhost)
-      ? `${window.location.origin}${window.location.pathname.replace('pamphlet.html', 'index.html')}`
-      : FAMILY_LAN_URL;
-
+    // QR코드 생성 (영구 고정 가족용 HTTPS 주소 기본 설정 — 초대코드 0025 자동 입장)
+    const FAMILY_HTTPS_QR_URL = 'https://knsnet0.github.io/pokemon-museum-family/?key=0025';
     const inputEl = document.getElementById('qr-url-input');
     const labelEl = document.getElementById('qr-url-label');
     const qrBox = document.getElementById('qr-container');
-    inputEl.value = defaultUrl;
+    inputEl.value = FAMILY_HTTPS_QR_URL;
 
     function renderQr(url) {
-      labelEl.innerHTML = `<strong style="color:#2e704c;">🔒 보안 HTTPS (카메라 AR 지원!)</strong><br/>${url}`;
+      const displayUrl = url.replace('?key=0025', '');
+      labelEl.innerHTML = `<strong style="color:#2e704c;">🔒 영구 HTTPS · AR 지원</strong><br/>${displayUrl}<br/><span style="color:#8a5a18;font-weight:700;">초대코드: 0025 (QR 자동입장)</span>`;
       const img = new Image();
       img.alt = '박물관 입장 QR코드';
       img.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=${encodeURIComponent(url)}`;

@@ -245,8 +245,8 @@
 <body>
   <div class="toolbar">
     <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
-      <span>🔒 가족 HTTPS 주소:</span>
-      <input type="text" id="url-input" value="https://352232bea188be.app.lhr.life/index.html" />
+      <span>🔒 영구 가족 HTTPS 주소:</span>
+      <input type="text" id="url-input" value="https://knsnet0.github.io/pokemon-museum-family/?key=0025" />
       <button class="btn" id="apply-btn" style="font-size:13px;padding:6px 12px;">QR 적용</button>
     </div>
     <button class="btn" onclick="window.print()">🖨️ 가족용 QR 인쇄 / PDF 저장</button>
@@ -256,21 +256,21 @@
     <div class="outer-border"></div>
 
     <section class="ticket-card">
-      <span class="ticket-badge">🔒 가족 전용 HTTPS 입장권 (카메라 AR · 시선 감지 지원)</span>
+      <span class="ticket-badge">🔒 영구 가족 전용 HTTPS 입장권 (24시간 · 카메라 AR 지원)</span>
       <h1 class="ticket-title">🦉 포켓몬 자연사 박물관</h1>
-      <p class="ticket-sub">스마트폰 카메라로 아래 QR코드를 찍으면 3D · 실시간 카메라 AR · 시선 스킬까지 모두 작동해요!</p>
+      <p class="ticket-sub">스마트폰 카메라로 아래 QR코드를 찍으면 컴퓨터가 꺼져 있어도 3D · 실시간 카메라 AR · 시선 스킬까지 바로 열려요!</p>
 
       <div class="big-qr-wrap" id="big-qr"></div>
-      <div class="url-pill" id="url-display">https://352232bea188be.app.lhr.life/index.html</div>
+      <div class="url-pill" id="url-display">https://knsnet0.github.io/pokemon-museum-family/ (코드: 0025)</div>
 
       <div class="tips-grid">
         <div class="tip-box">
-          <strong>📸 1단계 · 카메라 권한 허용</strong>
-          AR 버튼이나 웹캠 시선 감지를 처음 누를 때 뜨는 <strong>[카메라 허용]</strong>을 눌러야 거실 AR과 시선 스킬이 작동해요!
+          <strong>📸 1단계 · QR 스캔 시 자동 입장 &amp; 카메라 허용</strong>
+          가족용 QR을 찍으면 초대코드(<strong>0025</strong>)가 자동 입력돼요! AR·시선 감지 버튼 클릭 시 뜨는 <strong>[카메라 허용]</strong>을 눌러주세요.
         </div>
         <div class="tip-box">
-          <strong>🔄 2단계 · 전/후면 카메라 전환</strong>
-          AR 화면에서 <strong>[전/후면 전환]</strong>을 누르면 아이와 함께 셀카로 포켓몬 AR 기념사진을 찍어 저장할 수 있어요!
+          <strong>🌍 2단계 · 언제 어디서나 24시간 영구 접속</strong>
+          집 Wi-Fi가 아니어도, 맥이 꺼져 있어도 휴대폰·아이패드에서 언제든 열 수 있어요! <strong>[전/후면 전환]</strong>으로 가족 AR 셀카도 찍어보세요.
         </div>
       </div>
     </section>
@@ -305,7 +305,8 @@
     const miniQrs = document.querySelectorAll('[data-mini-qr]');
 
     function renderAll(url) {
-      display.textContent = url;
+      const cleanUrl = url.replace('?key=0025', '');
+      display.textContent = `${cleanUrl} (초대코드: 0025)`;
       const bigSrc = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=6&data=${encodeURIComponent(url)}`;
       const miniSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=${encodeURIComponent(url)}`;
       bigQr.innerHTML = `<img src="${bigSrc}" alt="가족용 대형 QR코드" />`;
