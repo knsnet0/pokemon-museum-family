@@ -5,7 +5,7 @@ import { SkillFxEngine, soundSynth } from './skill-fx.js';
 import { GazeTracker } from './gaze-tracker.js';
 import { DocentController } from './docent.js';
 import { StampTour } from './stamps.js';
-import { ArCameraMode } from './ar-camera.js';
+import { ArCameraMode } from './ar-camera.js?v=3';
 
 class PokemonMuseumApp {
   constructor() {

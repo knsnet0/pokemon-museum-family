@@ -1529,3 +1529,9 @@ model-viewer#pokemon-3d-viewer.skill-active {
 .moa-banner small { font-size: 16px; }
 .moa-banner em { margin-left: auto; font: 400 20px 'Jua', sans-serif; background: #fff8e8; color: #97301d; padding: 10px 20px; border-radius: 999px; white-space: nowrap; }
 @media (max-width: 640px) { .moa-banner { padding: 14px 16px; gap: 14px; } .moa-banner svg { width: 78px; } .moa-banner b { font-size: 26px; } .moa-banner small { font-size: 14px; } .moa-banner em { display: none; } }
+.moa-float { position: fixed; z-index: 40; right: 20px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; padding: 8px 24px 8px 14px; border-radius: 999px; background: #d9482f; color: #fff8e8; border: 3px solid #fff8e8; text-decoration: none; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); }
+.moa-float svg { width: 58px; }
+.moa-float b { font: 400 23px/1 'Jua', sans-serif; white-space: nowrap; }
+.main-content { padding-bottom: 120px; }
+@media (max-width: 640px) { .moa-float { right: auto; left: 50%; transform: translateX(-50%); } }
+@media print { .moa-float { display: none; } }

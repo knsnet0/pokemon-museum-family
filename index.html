@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>포켓몬 자연사 박물관 — 3D·AR 도슨트 투어</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
   <!-- Google model-viewer: 진짜 3D GLB 회전 + 모바일 Quick Look / WebXR AR 지원 -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
@@ -28,7 +28,7 @@
         <nav class="hall-nav" id="hall-nav" aria-label="전시관 이동"></nav>
 
         <div class="header-actions">
-          <a class="pill-btn moa-btn" href="./moa.html">모아와 놀기</a>
+          <a class="pill-btn moa-btn" href="./moa.html">모아와 놀아주기</a>
           <button class="pill-btn gaze-btn" id="toggle-gaze-btn" title="웹캠으로 포켓몬을 쳐다보면 스킬 자동 발동">
             👁️ 웹캠 시선 감지
           </button>
@@ -66,7 +66,7 @@
         </div>
 
         <!-- 교감 놀이터 입구 -->
-        <a class="moa-banner" href="./moa.html"><svg viewBox="0 0 280 230" aria-hidden="true"><g fill="#ee6f5e"><circle cx="40" cy="168" r="19"/><circle cx="73" cy="184" r="20"/><circle cx="107" cy="193" r="20"/><circle cx="140" cy="196" r="20"/><circle cx="173" cy="193" r="20"/><circle cx="207" cy="184" r="20"/><circle cx="240" cy="168" r="19"/></g><g fill="#7cc38a"><ellipse cx="66" cy="52" rx="14" ry="40" transform="rotate(-25 66 52)"/><ellipse cx="214" cy="52" rx="14" ry="40" transform="rotate(25 214 52)"/></g><ellipse cx="140" cy="130" rx="122" ry="76" fill="#ffe08a"/><ellipse cx="140" cy="154" rx="92" ry="44" fill="#fff2c4"/><g fill="#f2b84b"><circle cx="54" cy="108" r="7"/><circle cx="70" cy="92" r="5"/><circle cx="226" cy="106" r="7"/><circle cx="212" cy="90" r="5"/></g><g fill="#8d6bb8"><ellipse cx="140" cy="60" rx="50" ry="16"/><ellipse cx="140" cy="30" rx="26" ry="12"/><ellipse cx="140" cy="10" rx="7" ry="8"/></g><g fill="#b291d6"><ellipse cx="140" cy="45" rx="38" ry="14"/><ellipse cx="140" cy="18" rx="15" ry="9"/></g><g fill="#4a3340"><ellipse cx="98" cy="122" rx="12" ry="15"/><ellipse cx="182" cy="122" rx="12" ry="15"/></g><g fill="#fff"><circle cx="95" cy="117" r="4.5"/><circle cx="179" cy="117" r="4.5"/></g><g fill="#ffb09b"><ellipse cx="68" cy="146" rx="14" ry="8"/><ellipse cx="212" cy="146" rx="14" ry="8"/></g><path d="M126 144a14 14 0 0 0 28 0z" fill="#b8455a"/></svg><span><b>모아와 놀기</b><small>바다 친구 모아를 쓰다듬고, 간식 주고, 까꿍!</small></span><em>놀러 가기 ▶</em></a>
+        <a class="moa-banner" href="./moa.html"><svg viewBox="0 0 280 230" aria-hidden="true"><g fill="#ee6f5e"><circle cx="40" cy="168" r="19"/><circle cx="73" cy="184" r="20"/><circle cx="107" cy="193" r="20"/><circle cx="140" cy="196" r="20"/><circle cx="173" cy="193" r="20"/><circle cx="207" cy="184" r="20"/><circle cx="240" cy="168" r="19"/></g><g fill="#7cc38a"><ellipse cx="66" cy="52" rx="14" ry="40" transform="rotate(-25 66 52)"/><ellipse cx="214" cy="52" rx="14" ry="40" transform="rotate(25 214 52)"/></g><ellipse cx="140" cy="130" rx="122" ry="76" fill="#ffe08a"/><ellipse cx="140" cy="154" rx="92" ry="44" fill="#fff2c4"/><g fill="#f2b84b"><circle cx="54" cy="108" r="7"/><circle cx="70" cy="92" r="5"/><circle cx="226" cy="106" r="7"/><circle cx="212" cy="90" r="5"/></g><g fill="#8d6bb8"><ellipse cx="140" cy="60" rx="50" ry="16"/><ellipse cx="140" cy="30" rx="26" ry="12"/><ellipse cx="140" cy="10" rx="7" ry="8"/></g><g fill="#b291d6"><ellipse cx="140" cy="45" rx="38" ry="14"/><ellipse cx="140" cy="18" rx="15" ry="9"/></g><g fill="#4a3340"><ellipse cx="98" cy="122" rx="12" ry="15"/><ellipse cx="182" cy="122" rx="12" ry="15"/></g><g fill="#fff"><circle cx="95" cy="117" r="4.5"/><circle cx="179" cy="117" r="4.5"/></g><g fill="#ffb09b"><ellipse cx="68" cy="146" rx="14" ry="8"/><ellipse cx="212" cy="146" rx="14" ry="8"/></g><path d="M126 144a14 14 0 0 0 28 0z" fill="#b8455a"/></svg><span><b>모아와 놀아주기</b><small>바다 친구 모아를 쓰다듬고, 간식 주고, 까꿍!</small></span><em>놀러 가기 ▶</em></a>
 
         <!-- 부엉 도슨트 관장 환영 인사 -->
         <div class="docent-welcome-bar">
@@ -272,6 +272,9 @@
     </div>
   </div>
 
+  <!-- 어느 화면에서나 보이는 놀아주기 단추 -->
+  <a class="moa-float" href="./moa.html"><svg viewBox="0 0 280 230" aria-hidden="true"><g fill="#ee6f5e"><circle cx="40" cy="168" r="19"/><circle cx="73" cy="184" r="20"/><circle cx="107" cy="193" r="20"/><circle cx="140" cy="196" r="20"/><circle cx="173" cy="193" r="20"/><circle cx="207" cy="184" r="20"/><circle cx="240" cy="168" r="19"/></g><g fill="#7cc38a"><ellipse cx="66" cy="52" rx="14" ry="40" transform="rotate(-25 66 52)"/><ellipse cx="214" cy="52" rx="14" ry="40" transform="rotate(25 214 52)"/></g><ellipse cx="140" cy="130" rx="122" ry="76" fill="#ffe08a"/><ellipse cx="140" cy="154" rx="92" ry="44" fill="#fff2c4"/><g fill="#f2b84b"><circle cx="54" cy="108" r="7"/><circle cx="70" cy="92" r="5"/><circle cx="226" cy="106" r="7"/><circle cx="212" cy="90" r="5"/></g><g fill="#8d6bb8"><ellipse cx="140" cy="60" rx="50" ry="16"/><ellipse cx="140" cy="30" rx="26" ry="12"/><ellipse cx="140" cy="10" rx="7" ry="8"/></g><g fill="#b291d6"><ellipse cx="140" cy="45" rx="38" ry="14"/><ellipse cx="140" cy="18" rx="15" ry="9"/></g><g fill="#4a3340"><ellipse cx="98" cy="122" rx="12" ry="15"/><ellipse cx="182" cy="122" rx="12" ry="15"/></g><g fill="#fff"><circle cx="95" cy="117" r="4.5"/><circle cx="179" cy="117" r="4.5"/></g><g fill="#ffb09b"><ellipse cx="68" cy="146" rx="14" ry="8"/><ellipse cx="212" cy="146" rx="14" ry="8"/></g><path d="M126 144a14 14 0 0 0 28 0z" fill="#b8455a"/></svg><b>모아와 놀아주기</b></a>
+
   <!-- 도장 획득 토스트 알림 -->
   <div class="toast-banner" id="toast-banner"></div>
 
@@ -333,6 +336,6 @@
     })();
   </script>
 
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/app.js?v=3"></script>
 </body>
 </html>
