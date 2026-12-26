@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>포켓몬 자연사 박물관 — 3D·AR 도슨트 투어</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Google model-viewer: 진짜 3D GLB 회전 + 모바일 Quick Look / WebXR AR 지원 -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <!-- 타입에 따라 실시간으로 변하는 전시관 배경 캔버스 -->
+  <canvas id="museum-bg-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- 상단 박물관 헤더 -->
+    <header class="museum-header">
+      <div class="header-inner">
+        <button class="brand-btn" id="brand-home-btn" title="박물관 로비로 이동">
+          <span class="brand-crest">🦉</span>
+          <span>
+            <span class="brand-title">포켓몬 자연사 박물관</span>
+            <span class="brand-sub">가족 체험 · 4개 관 24마리 전설 도슨트</span>
+          </span>
+        </button>
+
+        <nav class="hall-nav" id="hall-nav" aria-label="전시관 이동"></nav>
+
+        <div class="header-actions">
+          <button class="pill-btn gaze-btn" id="toggle-gaze-btn" title="웹캠으로 포켓몬을 쳐다보면 스킬 자동 발동">
+            👁️ 웹캠 시선 감지
+          </button>
+          <button class="pill-btn stamp-btn" id="open-stamps-btn">
+            🏅 스탬프북 <span id="stamp-count-label">0/4</span>
+          </button>
+          <a class="pill-btn pamphlet-btn" href="./pamphlet.html" target="_blank" rel="noopener">
+            📄 A4 팜플렛
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== 로비 화면 ==================== -->
+      <section id="lobby-view">
+        <div class="lobby-hero">
+          <img class="lobby-hero-img" src="./assets/museum-hero.jpg" alt="포켓몬 자연사 박물관 중앙 로비" />
+          <div class="lobby-hero-overlay">
+            <div>
+              <span class="hero-badge">✨ 3D · AR · 시선 감지 스킬 · 도슨트 음성 해설</span>
+              <h1>포켓몬 자연사 박물관에 오신 걸 환영해요!</h1>
+              <p>
+                관동·성도·호연·신오 4개 전시관에 모인 <strong>전설·환상 포켓몬 24마리</strong>를 3D와 AR로 만나보세요.
+                포켓몬을 가만히 쳐다보면 놀라운 필살기가 펼쳐지고, 전시관마다 스탬프 도장을 모을 수 있답니다!
+              </p>
+            </div>
+            <div class="hero-cta-group">
+              <button class="cta-primary" id="start-tour-btn">🏛️ 제1관 관동관부터 입장하기</button>
+              <button class="pill-btn stamp-btn" id="lobby-stamps-btn" style="padding:12px 18px;font-size:15px;">
+                🏅 스탬프북 · 수료증
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 부엉 도슨트 관장 환영 인사 -->
+        <div class="docent-welcome-bar">
+          <div class="docent-avatar-wrap">
+            <img src="./assets/docent-owl.svg" alt="부엉 도슨트 관장" />
+          </div>
+          <div class="docent-welcome-text">
+            <h3>🦉 부엉 도슨트 관장: "호호! 꼬마 탐험가님, 오늘의 특별 관람을 시작해 볼까요?"</h3>
+            <p>
+              아래 4개 전시관 중 마음에 드는 곳을 골라 입장해 보세요! 전시실에 들어가면 포켓몬 타입에 맞춰 방 분위기가
+              수족관·화산·빙하·우주 신전으로 변신하고, 제가 직접 재미있는 생태 이야기와 퀴즈를 들려드릴게요!
+            </p>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>🗺️ 4개 지방 특별 전시관 안내</h2>
+          <span style="font-size:13px;color:#e5d2b0;">총 24마리 전설·환상 포켓몬 전시 중</span>
+        </div>
+
+        <div class="halls-grid" id="lobby-halls-grid"></div>
+
+        <div class="guide-strip">
+          <div class="guide-card">
+            <h4>👁️ 쳐다보면 발동하는 필살기</h4>
+            <p>상단의 <strong>[웹캠 시선 감지]</strong>를 켜고 포켓몬을 1초 이상 바라보거나, 마우스/손가락을 올려두면 화려한 스킬 애니메이션과 효과음이 터져요!</p>
+          </div>
+          <div class="guide-card">
+            <h4>📱 3D 회전 & 내 방 AR 소환</h4>
+            <p>3D 포켓몬을 360도 돌려보고, <strong>[실시간 카메라 AR]</strong>이나 <strong>[스마트폰 바닥 AR]</strong>로 우리 집 거실에 전설 포켓몬을 소환해 기념사진을 찍어보세요!</p>
+          </div>
+          <div class="guide-card">
+            <h4>🏅 스탬프 투어 & 박사 수료증</h4>
+            <p>각 관에서 포켓몬 2마리 이상을 관람하면 관별 마스터 도장이 쾅! 4개 관 도장을 모두 모아 아이 이름이 담긴 박사 수료증을 인쇄해 보세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 전시관 내부 화면 ==================== -->
+      <section id="exhibit-view" class="hidden">
+        <div class="exhibit-layout">
+          <!-- 좌측: 현재 전시관 포켓몬 진열 선반 -->
+          <aside class="hall-sidebar">
+            <div class="sidebar-hall-header">
+              <div class="hall-badge-line">
+                <span class="hall-num-pill" id="sidebar-hall-num">제1관</span>
+                <span style="font-size:12px;color:#6c5949;font-weight:700;">6마리 전시 중</span>
+              </div>
+              <h2 id="sidebar-hall-name">🏛️ 관동관</h2>
+              <p id="sidebar-hall-sub">태초의 전설과 신비의 홀</p>
+            </div>
+            <div class="pokemon-shelf" id="pokemon-shelf"></div>
+          </aside>
+
+          <!-- 우측: 3D/AR 전시 스테이지 + 도슨트 해설 패널 -->
+          <div class="exhibit-stage-col">
+            <div class="exhibit-showcase">
+              <div class="stage-topbar">
+                <div class="stage-title-group">
+                  <span class="dex-no" id="stage-dex-no">No.150</span>
+                  <h2 class="stage-poke-name font-title" id="stage-poke-name">뮤츠</h2>
+                  <span class="rarity-chip" id="stage-rarity">전설</span>
+                  <div class="type-badges" id="stage-type-badges"></div>
+                </div>
+                <span class="room-env-tag" id="stage-room-env">🔮 신비의 성운 전시실</span>
+              </div>
+
+              <!-- 3D & 스킬 애니메이션 메인 스테이지 -->
+              <div class="viewer-stage" id="viewer-stage">
+                <div class="museum-arch-glow"></div>
+
+                <!-- 시선 응시 게이지 -->
+                <div class="gaze-reticle" title="포켓몬을 쳐다보거나 마우스를 올려두면 게이지가 차오르며 스킬이 발동해요!">
+                  <svg class="gaze-ring-svg" viewBox="0 0 28 28">
+                    <circle class="gaze-ring-bg" cx="14" cy="14" r="11"></circle>
+                    <circle class="gaze-ring-fill" id="gaze-ring-fill" cx="14" cy="14" r="11"></circle>
+                  </svg>
+                  <span id="gaze-ring-text">🎯 포켓몬에 시선/마우스 집중</span>
+                </div>
+
+                <!-- 스킬 발동 배너 -->
+                <div class="skill-banner" id="skill-banner">
+                  <span class="skill-kicker">⚡ 전설의 기술 발동!</span>
+                  <span class="skill-name-big">사이코브레이크!</span>
+                </div>
+
+                <!-- 진짜 3D GLB + 네이티브 모바일 AR 뷰어 -->
+                <model-viewer
+                  id="pokemon-3d-viewer"
+                  camera-controls
+                  auto-rotate
+                  auto-rotate-delay="1200"
+                  rotation-per-second="22deg"
+                  shadow-intensity="1.2"
+                  exposure="1.08"
+                  ar
+                  ar-modes="webxr scene-viewer quick-look"
+                  ar-scale="auto"
+                  interaction-prompt="none"
+                ></model-viewer>
+
+                <!-- 3D 로딩 실패/오프라인 대비 2.5D 홀로그램 피규어 폴백 -->
+                <div class="fallback-figure" id="fallback-figure">
+                  <img id="fallback-img" src="" alt="포켓몬 전시 피규어" />
+                </div>
+
+                <!-- 황동 전시 받침대 & 명판 -->
+                <div class="pedestal-base"></div>
+                <div class="pedestal-plaque" id="pedestal-plaque">뮤츠 · Mewtwo</div>
+
+                <!-- 시네마틱 스킬 애니메이션 캔버스 -->
+                <canvas id="skill-fx-canvas"></canvas>
+              </div>
+
+              <!-- 스테이지 하단 액션 바 -->
+              <div class="stage-controls">
+                <div class="control-group">
+                  <button class="action-btn skill-trigger" id="trigger-skill-btn">⚡ 사이코브레이크 발동!</button>
+                  <button class="action-btn ar-live-btn" id="open-ar-live-btn">📸 실시간 카메라 AR</button>
+                  <button class="action-btn ar-native-btn" id="open-ar-native-btn">📱 방 바닥 3D AR</button>
+                  <button class="action-btn sound-btn" id="toggle-sound-btn">🔔 효과음 ON</button>
+                </div>
+                <div class="spec-pills" id="stage-specs"></div>
+              </div>
+            </div>
+
+            <!-- 부엉 도슨트 관장 해설 + 미니 퀴즈 패널 -->
+            <div class="docent-panel">
+              <div class="docent-speech-box">
+                <div class="docent-speaker-row">
+                  <div class="docent-identity">
+                    <div class="docent-mini-avatar">
+                      <img src="./assets/docent-owl.svg" alt="부엉 도슨트" />
+                    </div>
+                    <div>
+                      <span class="docent-name-tag">🦉 부엉 도슨트 관장</span>
+                      <span class="docent-role-sub">포켓몬 자연사 박물관 공식 해설사</span>
+                    </div>
+                  </div>
+                  <button class="tts-btn" id="docent-tts-btn">🔊 도슨트 음성 듣기</button>
+                </div>
+
+                <div class="docent-bubble" id="docent-bubble"></div>
+                <div class="docent-fact-box" id="docent-fact"></div>
+                <div class="skill-info-box" id="docent-skill-info"></div>
+              </div>
+
+              <div class="docent-quiz-box" id="docent-quiz-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 우측 하단 웹캠 시선 감지 미니 모니터 -->
+  <div class="webcam-pip" id="webcam-pip">
+    <div class="webcam-pip-head">
+      <span>👁️ 시선 감지 카메라</span>
+      <button id="webcam-close-btn" style="background:none;border:none;color:#fff;cursor:pointer;font-size:13px;">✕</button>
+    </div>
+    <video id="webcam-video" autoplay playsinline muted></video>
+    <div class="webcam-status-bar" id="webcam-status">준비 중...</div>
+  </div>
+
+  <!-- 스탬프 투어 & 명예 박사 수료증 모달 -->
+  <div class="modal-backdrop" id="stamp-modal" role="dialog" aria-modal="true" aria-label="스탬프 투어">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🏅 박물관 스탬프북 &amp; 박사 수료증</h2>
+        <button class="modal-close" id="close-stamp-modal" aria-label="닫기">✕</button>
+      </div>
+      <div id="stamp-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 실시간 카메라 WebAR 모달 -->
+  <div class="modal-backdrop" id="ar-modal" role="dialog" aria-modal="true" aria-label="실시간 카메라 AR">
+    <div class="modal-card ar-modal-card">
+      <div class="modal-header">
+        <h2 id="ar-modal-title">📸 실시간 AR 소환</h2>
+        <button class="modal-close" id="close-ar-modal" aria-label="닫기">✕</button>
+      </div>
+      <div class="ar-stage">
+        <video id="ar-camera-video" autoplay playsinline muted></video>
+        <div id="ar-overlay-wrap">
+          <img id="ar-poke-img" src="" alt="AR 포켓몬" />
+        </div>
+        <canvas id="ar-fx-canvas"></canvas>
+      </div>
+      <div class="ar-toolbar">
+        <div class="ar-slider-wrap">
+          <span>크기 조절</span>
+          <input type="range" id="ar-scale-slider" min="0.5" max="1.8" step="0.05" value="1" />
+        </div>
+        <div class="control-group">
+          <button class="action-btn ar-native-btn" id="ar-flip-btn">🔄 전/후면 전환</button>
+          <button class="action-btn skill-trigger" id="ar-skill-btn">⚡ AR 스킬 발동!</button>
+          <button class="action-btn ar-live-btn" id="ar-photo-btn">📷 AR 기념사진 저장</button>
+        </div>
+      </div>
+      <p id="ar-status-text" style="margin-top:10px;font-size:12.5px;color:#e2caa0;"></p>
+    </div>
+  </div>
+
+  <!-- 도장 획득 토스트 알림 -->
+  <div class="toast-banner" id="toast-banner"></div>
+
+  <!-- 가족 비공개 입장 게이트 (QR로 입장 시 자동 통과, 외부 URL 직접 접속 시 코드 확인) -->
+  <div id="family-gate" style="position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 35%, #342519, #17100b);display:none;align-items:center;justify-content:center;padding:20px;">
+    <div style="width:min(420px,100%);background:linear-gradient(180deg,#fffaf0,#f3e6cc);border:3px solid #d4a64a;border-radius:26px;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.6);">
+      <img src="./assets/docent-owl.svg" alt="부엉 도슨트" style="width:82px;height:82px;border-radius:50%;border:3px solid #d4a64a;margin-bottom:10px;" />
+      <h2 class="font-title" style="font-size:26px;color:#4b3322;margin-bottom:6px;">🔒 가족 전용 박물관</h2>
+      <p style="font-size:13.5px;color:#6c5949;line-height:1.55;margin-bottom:16px;">
+        가족 초대 코드 4자리를 입력하거나<br />가족용 QR코드를 찍어 입장해 주세요!
+      </p>
+      <input id="family-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="초대 코드 4자리" style="width:180px;text-align:center;font-family:'Jua',sans-serif;font-size:24px;letter-spacing:0.25em;padding:10px;border-radius:14px;border:2px solid #c9973b;background:#fff;color:#2c221b;outline:none;margin-bottom:12px;" />
+      <div>
+        <button id="family-pin-btn" class="cta-primary" style="width:180px;padding:10px 0;font-size:16px;">🏛️ 입장하기</button>
+      </div>
+      <div id="family-pin-err" style="font-size:12.5px;color:#b91c1c;font-weight:700;margin-top:10px;min-height:18px;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PASS = '0025';
+      const KEY = 'pokemon_museum_family_ok_v1';
+      const params = new URLSearchParams(window.location.search);
+      const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.startsWith('192.168.');
+
+      if (isLocal || params.get('key') === PASS) {
+        try { localStorage.setItem(KEY, '1'); } catch {}
+        if (params.get('key')) {
+          params.delete('key');
+          const clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+          window.history.replaceState({}, '', clean);
+        }
+        return;
+      }
+
+      try {
+        if (localStorage.getItem(KEY) === '1') return;
+      } catch {}
+
+      const gate = document.getElementById('family-gate');
+      const input = document.getElementById('family-pin-input');
+      const btn = document.getElementById('family-pin-btn');
+      const err = document.getElementById('family-pin-err');
+      gate.style.display = 'flex';
+
+      const unlock = () => {
+        if (input.value.trim() === PASS) {
+          try { localStorage.setItem(KEY, '1'); } catch {}
+          gate.style.display = 'none';
+        } else {
+          err.textContent = '초대 코드가 맞지 않아요! 다시 확인해 주세요.';
+          input.value = '';
+          input.focus();
+        }
+      };
+      btn.addEventListener('click', unlock);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
+    })();
+  </script>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

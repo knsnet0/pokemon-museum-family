@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>포켓몬 자연사 박물관 — A4 홍보 팜플렛</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700;900&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, sans-serif;
+      background: #2b2119;
+      color: #2c221b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 0 36px;
+    }
+
+    /* 화면 전용 인쇄 툴바 */
+    .screen-toolbar {
+      width: 210mm;
+      background: #3d2b1f;
+      color: #fff6dc;
+      border: 2px solid #d4a64a;
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .toolbar-left input {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #d4a64a;
+      background: #fffaf0;
+      color: #2c221b;
+      font-size: 12.5px;
+      width: 250px;
+    }
+
+    .toolbar-btn {
+      background: linear-gradient(135deg, #f5d887, #cf9a3b);
+      color: #2c1b0e;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Jua', sans-serif;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .toolbar-btn.secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff6dc;
+      border: 1px solid rgba(244, 211, 126, 0.5);
+      text-decoration: none;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ===== A4 용지 본체 (210mm × 297mm 정확 규격) ===== */
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      background: linear-gradient(180deg, #fffdf6 0%, #faf0da 50%, #f5e6c8 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      padding: 9mm 10mm 8.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 동물의 숲 박물관 느낌 외곽 이중 프레임 */
+    .a4-frame {
+      position: absolute;
+      inset: 4.5mm;
+      border: 2.2px solid #c9973b;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .a4-frame::after {
+      content: '';
+      position: absolute;
+      inset: 2.5px;
+      border: 1px dashed rgba(139, 98, 39, 0.45);
+      border-radius: 8px;
+    }
+
+    /* 1. 상단 히어로 배너 */
+    .hero-banner {
+      position: relative;
+      height: 60mm;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2.5px solid #c9973b;
+      display: flex;
+      align-items: flex-end;
+      background: #273247;
+    }
+
+    .hero-banner img.hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.76) saturate(1.12);
+    }
+
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(24, 14, 8, 0.9) 0%, rgba(24, 14, 8, 0.52) 60%, rgba(24, 14, 8, 0.25) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 13px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      color: #fff9ea;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: #f4d37e;
+      color: #362212;
+      font-size: 9.5pt;
+      font-weight: 900;
+      padding: 2.5px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .hero-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 27pt;
+      line-height: 1.08;
+      color: #fffaf0;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-sub {
+      font-size: 10pt;
+      color: #f4e2be;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .hero-owl-card {
+      width: 34mm;
+      height: 34mm;
+      border-radius: 50%;
+      border: 3px solid #f4d37e;
+      background: #faf3e3;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-owl-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 도슨트 초대 말풍선 */
+    .docent-invite {
+      background: #fffdf8;
+      border: 2px solid #d4a64a;
+      border-radius: 11px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .docent-invite p {
+      font-size: 9.6pt;
+      line-height: 1.45;
+      color: #3a2a1d;
+    }
+
+    .docent-invite strong {
+      color: #9e3528;
+    }
+
+    .free-pass-pill {
+      background: #2f7d54;
+      color: #fff;
+      font-family: 'Jua', sans-serif;
+      font-size: 10.5pt;
+      padding: 5px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* 섹션 제목 */
+    .sec-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 13.5pt;
+      color: #4b3322;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid rgba(201, 151, 59, 0.55);
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+    }
+
+    .sec-title span.small-note {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #7c624a;
+    }
+
+    /* 2. 4개 전시관 2×2 그리드 */
+    .halls-map {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6.5px;
+    }
+
+    .hall-box {
+      background: #fffdf8;
+      border: 1.8px solid #d3ab60;
+      border-radius: 11px;
+      padding: 7.5px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hall-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hall-tag {
+      font-family: 'Jua', sans-serif;
+      font-size: 11.5pt;
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .hall-sub-txt {
+      font-size: 8.3pt;
+      font-weight: 700;
+      color: #6b5340;
+    }
+
+    .poke-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+    }
+
+    .poke-mini {
+      text-align: center;
+      background: #faf3e4;
+      border-radius: 7px;
+      padding: 3px 2px 3.5px;
+      border: 1px solid rgba(166, 124, 82, 0.25);
+    }
+
+    .poke-mini img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 1px;
+    }
+
+    .poke-mini span {
+      display: block;
+      font-size: 7.2pt;
+      font-weight: 800;
+      color: #3b2a1d;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hall-skill-line {
+      font-size: 7.8pt;
+      color: #6a523e;
+      line-height: 1.3;
+    }
+
+    /* 3. 체험 하이라이트 3박스 */
+    .features-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .feat-box {
+      background: linear-gradient(180deg, #4b3322, #382518);
+      color: #fff8e6;
+      border: 1.5px solid #d4a64a;
+      border-radius: 11px;
+      padding: 8px 9px;
+    }
+
+    .feat-box h4 {
+      font-family: 'Jua', sans-serif;
+      font-size: 11pt;
+      color: #f4d37e;
+      margin-bottom: 3px;
+    }
+
+    .feat-box p {
+      font-size: 8.2pt;
+      line-height: 1.4;
+      color: #f0dfc0;
+    }
+
+    /* 4. 하단 종이 스탬프 투어 + QR 입장권 영역 */
+    .bottom-zone {
+      display: grid;
+      grid-template-columns: 1.72fr 0.78fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .stamp-card-box {
+      background: #fffdf8;
+      border: 2.2px dashed #b9832f;
+      border-radius: 13px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stamp-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .stamp-card-top h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 12.5pt;
+      color: #4b3322;
+    }
+
+    .kid-name-line {
+      font-size: 9pt;
+      font-weight: 800;
+      color: #5c4634;
+    }
+
+    .stamp-circles-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .paper-stamp-slot {
+      text-align: center;
+    }
+
+    .paper-circle {
+      width: 24mm;
+      height: 24mm;
+      margin: 0 auto 3px;
+      border-radius: 50%;
+      border: 2px dashed #c09148;
+      background: radial-gradient(circle, #fffdf8, #f7ebd2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #a07d4b;
+      font-size: 7.5pt;
+      font-weight: 700;
+    }
+
+    .paper-circle .em {
+      font-size: 14pt;
+      opacity: 0.45;
+      margin-bottom: 1px;
+    }
+
+    .paper-stamp-slot strong {
+      font-family: 'Jua', sans-serif;
+      font-size: 9.5pt;
+      color: #4b3322;
+      display: block;
+    }
+
+    .stamp-reward-note {
+      margin-top: 5px;
+      font-size: 8pt;
+      color: #2e704c;
+      font-weight: 800;
+      text-align: center;
+      background: #eaf7ef;
+      padding: 3.5px 6px;
+      border-radius: 6px;
+    }
+
+    /* 우측 QR / 입장 안내 박스 */
+    .qr-box {
+      background: linear-gradient(180deg, #fffaf0, #f3e2bf);
+      border: 2px solid #c9973b;
+      border-radius: 13px;
+      padding: 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qr-box h4 {
+      font-family: 'Jua', sans-serif;
+      font-size: 11pt;
+      color: #4b3322;
+    }
+
+    .qr-frame {
+      width: 27mm;
+      height: 27mm;
+      background: #fff;
+      border: 1.5px solid #c9973b;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      padding: 4px;
+      margin: 3px 0;
+    }
+
+    .qr-frame canvas, .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-url-label {
+      font-size: 7pt;
+      color: #5d4736;
+      word-break: break-all;
+      line-height: 1.3;
+    }
+
+    .footer-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.8pt;
+      color: #745d48;
+      padding-top: 2px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .screen-toolbar {
+        display: none !important;
+      }
+      .a4-sheet {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 화면 전용 상단 툴바 (인쇄 시 자동 숨김) -->
+  <div class="screen-toolbar">
+    <div class="toolbar-left">
+      <span>🔗 QR코드 주소:</span>
+      <input type="text" id="qr-url-input" placeholder="박물관 사이트 주소 입력 (예: http://localhost:8080)" />
+      <button class="toolbar-btn secondary" id="update-qr-btn">QR 갱신</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a class="toolbar-btn secondary" href="./index.html">🏛️ 박물관으로 돌아가기</a>
+      <button class="toolbar-btn" onclick="window.print()">🖨️ A4 한 장 인쇄 / PDF 저장</button>
+    </div>
+  </div>
+
+  <!-- A4 단면(210mm × 297mm) 팜플렛 -->
+  <main class="a4-sheet">
+    <div class="a4-frame"></div>
+
+    <!-- 1. 상단 히어로 배너 -->
+    <section class="hero-banner">
+      <img class="hero-bg" src="./assets/museum-hero.jpg" alt="포켓몬 자연사 박물관 로비" />
+      <div class="hero-grad"></div>
+      <div class="hero-content">
+        <div>
+          <span class="hero-kicker">✨ 우리 가족 특별 체험전 · 3D &amp; AR 도슨트 박물관</span>
+          <h1 class="hero-title">포켓몬 자연사 박물관</h1>
+          <p class="hero-sub">관동 · 성도 · 호연 · 신오 4개 전시관 | 전설·환상 포켓몬 24마리 특별 전시</p>
+        </div>
+        <div class="hero-owl-card">
+          <img src="./assets/docent-owl.svg" alt="부엉 도슨트 관장" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 도슨트 초대 인사 -->
+    <section class="docent-invite">
+      <p>
+        <strong>🦉 부엉 도슨트 관장의 초대장:</strong> "호호! 꼬마 탐험가 여러분 환영해요! 4개 지방의 전설 포켓몬을
+        <strong>3D·AR</strong>로 생생하게 만나고, 눈으로 가만히 쳐다보며 <strong>화려한 필살기</strong>를 깨워 보세요!"
+      </p>
+      <div class="free-pass-pill">가족 특별<br />무료 입장권</div>
+    </section>
+
+    <!-- 2. 4개 전시관 안내 지도 -->
+    <section>
+      <div class="sec-title">
+        <span>🗺️ 4개 전시관 전설 포켓몬 안내도 (총 24마리)</span>
+        <span class="small-note">포켓몬 타입에 따라 전시실 배경이 수족관·화산·빙하·신전으로 변신!</span>
+      </div>
+      <div class="halls-map" id="pamphlet-halls-map"></div>
+    </section>
+
+    <!-- 3. 박물관 3대 체험 포인트 -->
+    <section>
+      <div class="sec-title">
+        <span>🌟 우리 아이가 가장 좋아하는 3가지 체험 방법</span>
+        <span class="small-note">PC · 태블릿 · 스마트폰 모두 지원</span>
+      </div>
+      <div class="features-row">
+        <div class="feat-box">
+          <h4>👁️ 쳐다보면 스킬 폭발!</h4>
+          <p>웹캠 시선 감지를 켜고 포켓몬을 1초만 바라보거나 마우스를 올려두면, 번개·불꽃·시공간 균열 필살기와 효과음이 터져요!</p>
+        </div>
+        <div class="feat-box">
+          <h4>📱 3D 회전 &amp; 거실 AR 소환</h4>
+          <p>3D 포켓몬을 360도 돌려보고, 카메라 AR을 켜면 우리 집 거실에 레쿠쟈와 아르세우스를 띄워 기념사진을 남길 수 있어요!</p>
+        </div>
+        <div class="feat-box">
+          <h4>🔊 부엉 관장 음성 도슨트</h4>
+          <p>어려운 글자도 걱정 없어요! 부엉 관장님이 재미있는 목소리로 포켓몬의 비밀을 읽어주고 깜짝 퀴즈도 내준답니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 하단 종이 스탬프 투어 + QR 입장 안내 -->
+    <section class="bottom-zone">
+      <div class="stamp-card-box">
+        <div class="stamp-card-top">
+          <h3>🏅 가족 스탬프 투어 미션 카드</h3>
+          <span class="kid-name-line">탐험가 이름: _________________</span>
+        </div>
+        <div class="stamp-circles-row">
+          <div class="paper-stamp-slot">
+            <div class="paper-circle"><span class="em">🏛️</span><span>관동 도장</span></div>
+            <strong>제1관 관동관</strong>
+          </div>
+          <div class="paper-stamp-slot">
+            <div class="paper-circle"><span class="em">⛩️</span><span>성도 도장</span></div>
+            <strong>제2관 성도관</strong>
+          </div>
+          <div class="paper-stamp-slot">
+            <div class="paper-circle"><span class="em">🌌</span><span>호연 도장</span></div>
+            <strong>제3관 호연관</strong>
+          </div>
+          <div class="paper-stamp-slot">
+            <div class="paper-circle"><span class="em">⏳</span><span>신오 도장</span></div>
+            <strong>제4관 신오관</strong>
+          </div>
+        </div>
+        <div class="stamp-reward-note">
+          🏆 4개 관을 모두 탐험하고 스티커나 도장을 채우면 웹사이트에서 [명예 포켓몬 박사 수료증]을 인쇄할 수 있어요!
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <h4>📱 박물관 바로 입장</h4>
+        <div class="qr-frame" id="qr-container"></div>
+        <div class="qr-url-label" id="qr-url-label">스마트폰으로 스캔하거나<br />박물관 사이트를 열어보세요!</div>
+      </div>
+    </section>
+
+    <footer class="footer-line">
+      <span>🏛️ 포켓몬 자연사 박물관 (가족 비공개 체험용 특별 에디션)</span>
+      <span>관람 팁: 이어폰이나 스피커를 켜고 체험하면 도슨트 음성과 스킬 효과음이 더욱 생생해요!</span>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { HALLS, getPokemonByHall } from './data/pokemon-data.js';
+
+    const mapEl = document.getElementById('pamphlet-halls-map');
+    mapEl.innerHTML = HALLS.map((hall) => {
+      const pokes = getPokemonByHall(hall.id);
+      const skillSample = pokes.slice(0, 3).map((p) => `${p.name}(${p.skill.name})`).join(' · ');
+      return `
+        <div class="hall-box">
+          <div class="hall-box-head">
+            <span class="hall-tag" style="background:${hall.themeColor}">${hall.badge} ${hall.number} · ${hall.name}</span>
+            <span class="hall-sub-txt">${hall.subtitle}</span>
+          </div>
+          <div class="poke-mini-grid">
+            ${pokes
+              .map(
+                (p) => `
+              <div class="poke-mini">
+                <img src="${p.homeArtUrl}" alt="${p.name}" />
+                <span>${p.name}</span>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+          <div class="hall-skill-line"><strong>⚡ 주요 스킬:</strong> ${skillSample} 외 3종</div>
+        </div>
+      `;
+    }).join('');
+
+    // QR코드 생성 (가족 HTTPS 접속 주소 기본 설정 + 직접 변경 가능)
+    const FAMILY_LAN_URL = 'https://352232bea188be.app.lhr.life/index.html';
+    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '[::]' || window.location.hostname === '192.168.1.4';
+    const defaultUrl = (window.location.origin.startsWith('https') && !isLocalhost)
+      ? `${window.location.origin}${window.location.pathname.replace('pamphlet.html', 'index.html')}`
+      : FAMILY_LAN_URL;
+
+    const inputEl = document.getElementById('qr-url-input');
+    const labelEl = document.getElementById('qr-url-label');
+    const qrBox = document.getElementById('qr-container');
+    inputEl.value = defaultUrl;
+
+    function renderQr(url) {
+      labelEl.innerHTML = `<strong style="color:#2e704c;">🔒 보안 HTTPS (카메라 AR 지원!)</strong><br/>${url}`;
+      const img = new Image();
+      img.alt = '박물관 입장 QR코드';
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=${encodeURIComponent(url)}`;
+      img.onerror = () => {
+        qrBox.innerHTML = `<div style="font-size:8pt;color:#6c5949;font-weight:700;padding:4px;">🏛️<br/>박물관 웹앱<br/>접속 QR</div>`;
+      };
+      qrBox.innerHTML = '';
+      qrBox.appendChild(img);
+    }
+
+    renderQr(defaultUrl);
+    document.getElementById('update-qr-btn').addEventListener('click', () => {
+      const val = inputEl.value.trim();
+      if (val) renderQr(val);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fffdf5"/>
+      <stop offset="100%" stop-color="#f2e2c2"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8c5a3c"/>
+      <stop offset="100%" stop-color="#694028"/>
+    </linearGradient>
+    <linearGradient id="vestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c8259"/>
+      <stop offset="100%" stop-color="#275c3d"/>
+    </linearGradient>
+  </defs>
+  <!-- 배경 원 -->
+  <circle cx="120" cy="120" r="118" fill="url(#bgGrad)"/>
+  <circle cx="120" cy="120" r="110" fill="none" stroke="#d4a64a" stroke-width="3" stroke-dasharray="6 5" opacity="0.6"/>
+  <!-- 반짝임 -->
+  <path d="M42 52 l4 -9 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4z" fill="#e6b84c" opacity="0.85"/>
+  <path d="M196 62 l3 -6 l3 6 l6 3 l-6 3 l-3 6 l-3 -6 l-6 -3z" fill="#e6b84c" opacity="0.75"/>
+
+  <!-- 올빼미 몸통 & 초록 조끼 -->
+  <ellipse cx="120" cy="188" rx="68" ry="56" fill="url(#bodyGrad)"/>
+  <path d="M62 178 Q120 146 178 178 L184 236 L56 236 Z" fill="url(#vestGrad)"/>
+  <!-- 체크 무늬선 -->
+  <g stroke="#56a574" stroke-width="1.5" opacity="0.45">
+    <line x1="86" y1="165" x2="86" y2="236"/>
+    <line x1="120" y1="158" x2="120" y2="236"/>
+    <line x1="154" y1="165" x2="154" y2="236"/>
+    <line x1="62" y1="192" x2="178" y2="192"/>
+    <line x1="58" y1="214" x2="182" y2="214"/>
+  </g>
+  <!-- 크림 셔츠 깃 -->
+  <polygon points="100,158 120,180 140,158" fill="#fffaf0"/>
+  <!-- 와인색 나비넥타이 -->
+  <path d="M120 166 L98 156 L98 176 Z" fill="#a82839"/>
+  <path d="M120 166 L142 156 L142 176 Z" fill="#a82839"/>
+  <circle cx="120" cy="166" r="6" fill="#d94256"/>
+
+  <!-- 올빼미 귀 깃털 -->
+  <path d="M58 76 Q52 46 80 56 L88 78 Z" fill="#7c4d31"/>
+  <path d="M182 76 Q188 46 160 56 L152 78 Z" fill="#7c4d31"/>
+
+  <!-- 올빼미 머리 -->
+  <ellipse cx="120" cy="108" rx="64" ry="54" fill="url(#bodyGrad)"/>
+  <!-- 크림색 얼굴 깃털 하트 -->
+  <path d="M120 74 C92 60 66 78 68 110 C70 138 96 154 120 156 C144 154 170 138 172 110 C174 78 148 60 120 74 Z" fill="#faf0dc"/>
+
+  <!-- 다정한 눈 -->
+  <circle cx="95" cy="106" r="14" fill="#fff"/>
+  <circle cx="145" cy="106" r="14" fill="#fff"/>
+  <circle cx="97" cy="106" r="8" fill="#2c1d14"/>
+  <circle cx="143" cy="106" r="8" fill="#2c1d14"/>
+  <circle cx="100" cy="102" r="3" fill="#fff"/>
+  <circle cx="146" cy="102" r="3" fill="#fff"/>
+
+  <!-- 볼터치 -->
+  <ellipse cx="77" cy="122" rx="9" ry="5" fill="#f59e8b" opacity="0.55"/>
+  <ellipse cx="163" cy="122" rx="9" ry="5" fill="#f59e8b" opacity="0.55"/>
+
+  <!-- 동그란 금테 안경 -->
+  <circle cx="95" cy="106" r="19" fill="none" stroke="#d49e35" stroke-width="3.6"/>
+  <circle cx="145" cy="106" r="19" fill="none" stroke="#d49e35" stroke-width="3.6"/>
+  <path d="M114 106 Q120 101 126 106" fill="none" stroke="#d49e35" stroke-width="3.6"/>
+
+  <!-- 부리 -->
+  <path d="M113 116 Q120 112 127 116 L120 130 Z" fill="#e59a28" stroke="#b36d12" stroke-width="1.5"/>
+
+  <!-- 박물관 학사모/베레모 장식 핀 -->
+  <path d="M84 62 Q120 42 156 62 Q120 56 84 62 Z" fill="#2e6b48"/>
+  <circle cx="120" cy="52" r="5" fill="#f4d37e"/>
+
+  <!-- 작은 지휘봉(도슨트 포인터) -->
+  <line x1="176" y1="210" x2="212" y2="146" stroke="#8a5a32" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="212" cy="146" r="5" fill="#f4d37e"/>
+</svg>
