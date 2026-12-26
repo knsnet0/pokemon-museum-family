@@ -26,37 +26,66 @@ export class ArCameraMode {
   bindControls() {
     if (this.scaleSliderEl) {
       this.scaleSliderEl.addEventListener('input', (e) => {
-        this.scale = Number(e.target.value);
-        this.applyTransform();
+        this.setScale(Number(e.target.value));
       });
     }
 
-    // 드래그로 포켓몬 AR 위치 이동
-    let dragging = false;
-    let startX = 0;
-    let startY = 0;
-    if (this.pokeImgEl) {
-      this.pokeImgEl.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        startX = e.clientX - this.offsetX;
-        startY = e.clientY - this.offsetY;
-        this.pokeImgEl.setPointerCapture(e.pointerId);
-      });
-      this.pokeImgEl.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        this.offsetX = e.clientX - startX;
-        this.offsetY = e.clientY - startY;
+    // 한 손가락·마우스 드래그로 위치 이동, 두 손가락 벌리기·마우스 휠로 크기 조절
+    const stage = this.pokeImgEl && this.pokeImgEl.closest('.ar-stage');
+    if (!stage) return;
+    const points = new Map();
+    let pinch = null;
+    const gap = () => {
+      const [p, q] = [...points.values()];
+      return Math.max(1, Math.hypot(p.x - q.x, p.y - q.y));
+    };
+    stage.addEventListener('pointerdown', (e) => {
+      if (points.size >= 2) return;
+      points.set(e.pointerId, { x: e.clientX, y: e.clientY, move: e.target === this.pokeImgEl });
+      try { stage.setPointerCapture(e.pointerId); } catch { /* 이미 끝난 터치 */ }
+      if (points.size === 2) pinch = { gap: gap(), scale: this.scale };
+    });
+    stage.addEventListener('pointermove', (e) => {
+      const p = points.get(e.pointerId);
+      if (!p) return;
+      const dx = e.clientX - p.x;
+      const dy = e.clientY - p.y;
+      p.x = e.clientX;
+      p.y = e.clientY;
+      if (pinch) {
+        this.setScale(pinch.scale * (gap() / pinch.gap));
+      } else if (p.move) {
+        this.offsetX += dx;
+        this.offsetY += dy;
         this.applyTransform();
-      });
-      this.pokeImgEl.addEventListener('pointerup', () => {
-        dragging = false;
-      });
-    }
+      }
+    });
+    const release = (e) => {
+      points.delete(e.pointerId);
+      pinch = null;
+    };
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    stage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      this.setScale(this.scale * Math.exp(-e.deltaY * 0.0015));
+    }, { passive: false });
+  }
+
+  setScale(value) {
+    const s = this.scaleSliderEl;
+    const min = s ? Number(s.min) : 0.3;
+    const max = s ? Number(s.max) : 2.5;
+    this.scale = Math.min(max, Math.max(min, value));
+    if (s) s.value = String(this.scale);
+    this.applyTransform();
   }
 
   applyTransform() {
     if (!this.pokeImgEl) return;
-    this.pokeImgEl.style.transform = `translate(${this.offsetX}px, ${this.offsetY}px) scale(${this.scale})`;
+    // transform 은 둥실 애니메이션(floatFigure)이 쓰므로, 겹치지 않는 translate·scale 속성을 쓴다
+    this.pokeImgEl.style.translate = `${this.offsetX}px ${this.offsetY}px`;
+    this.pokeImgEl.style.scale = String(this.scale);
   }
 
   async open(pokemon) {
@@ -165,10 +194,11 @@ export class ArCameraMode {
     // 2. 포켓몬 합성
     if (this.pokeImgEl && this.pokeImgEl.complete) {
       try {
-        const size = 340 * this.scale;
-        const x = w / 2 - size / 2 + this.offsetX * 1.4;
-        const y = h / 2 - size / 2 + this.offsetY * 1.4;
-        ctx.drawImage(this.pokeImgEl, x, y, size, size);
+        // 화면에서 맞춘 크기·위치 그대로 사진에 담는다
+        const k = w / this.fxCanvasEl.clientWidth;
+        const pw = this.pokeImgEl.offsetWidth * this.scale * k;
+        const ph = this.pokeImgEl.offsetHeight * this.scale * k;
+        ctx.drawImage(this.pokeImgEl, w / 2 - pw / 2 + this.offsetX * k, h / 2 - ph / 2 + this.offsetY * k, pw, ph);
       } catch (e) {
         console.warn('CORS 이미지 합성 건너뜀:', e);
       }

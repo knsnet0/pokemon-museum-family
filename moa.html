@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>모아와 놀기</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:#125684;color:#2b1a0c;font:17px/1.5 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;word-break:keep-all}
+button,a,h1{font-family:Jua,'Apple SD Gothic Neo',sans-serif;font-weight:400}header{display:flex;gap:8px;align-items:center;padding:8px 14px;background:#3d291b;border-bottom:3px solid #d4a64a}header a,header button{min-height:44px;padding:8px 16px;border:0;border-radius:99px;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;background:#faf3e3;color:#3d291b}#camb{margin-left:auto;background:#f6d77d}
+#pool{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:grab}#desk{background:#fffaf0;border-top:4px solid #d4a64a;padding:12px max(16px,calc(50% - 560px)) 16px}h1{font-size:24px;margin:0}#tot{font-size:18px;color:#a3361f;margin-left:8px}#talk{font-size:18px;min-height:1.6em;margin:4px 0 8px}#list{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#list button{min-height:46px;border:2px solid #3d291b;border-radius:12px;background:#fff3d9;color:#3d291b;font-size:17px;cursor:pointer}#list button.ok{background:#2e7650;border-color:#2e7650;color:#fff}
+#cam{position:fixed;left:14px;top:78px;width:170px;background:#fffaf0;border-radius:14px;padding:8px;font-size:14px;line-height:1.4}#cam video{width:100%;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);border-radius:8px;background:#3d291b;display:block;margin-bottom:6px}[hidden]{display:none!important}:focus-visible{outline:4px solid #ffc53d;outline-offset:2px}
+@media(max-width:760px){#list{grid-template-columns:repeat(3,1fr)}#talk{font-size:16px;min-height:3em}#cam{width:112px;font-size:12px}}
+</style></head><body><header><a href="./index.html">◀ 박물관으로</a><button id="camb">웹캠 켜기</button></header>
+<canvas id="pool" aria-label="바다 친구 모아. 문지르거나 톡톡 쳐 보세요."></canvas>
+<section id="desk"><h1>모아와 놀기<span id="tot">친해지기 0/6</span></h1><p id="talk" role="status">모아를 문지르거나 톡톡 쳐 보세요. 웹캠을 켜면 얼굴도 알아봐요.</p><div id="list"></div></section>
+<section id="cam" aria-label="웹캠" hidden><video id="vid" muted playsinline></video><span id="camt" role="status"></span></section>
+<script src="moa/back.js"></script><script src="moa/play.js"></script><script src="moa/gaze.js"></script><script>{
+const $=i=>document.getElementById(i),met={};$('list').innerHTML=PLAYS.map(([k,t])=>`<button data-p="${k}">${t}</button>`).join('');
+const pool=Play({cv:$('pool'),say:t=>$('talk').textContent=t,onDone:k=>{const a=Object.keys(met).length;met[k]=1;const b=Object.keys(met).length;$('tot').textContent='친해지기 '+b+'/6';$('list').querySelector('[data-p='+k+']').classList.add('ok');if(b==6&&a<6)$('talk').textContent+=' 여섯 가지를 모두 해서 단짝이 되었어요!'}});
+$('list').onclick=e=>{const k=e.target.dataset.p;if(k){pool.go(k);$('talk').textContent+=' '+PLAYS.find(p=>p[0]==k)[2]}};
+const T={load:'웹캠을 준비하고 있어요.',set:'화면 가운데를 가만히 봐 주세요.',none:'얼굴이 안 보여요. 화면 앞에 앉아 주세요.',wait:'모아가 바라보고 있어요.'};
+const cam=Gaze({video:$('vid'),busy:()=>true,onTurn(){},onLook(){},onFace:f=>pool.see(f),onState:(s,v)=>{const t=s=='error'?v:T[s];if($('camt').textContent!==t)$('camt').textContent=t;$('cam').hidden=false;$('vid').hidden=s=='error';$('camb').textContent=cam.on?'웹캠 끄기':'웹캠 켜기'}});
+$('camb').onclick=()=>{if(cam.on){cam.stop();$('cam').hidden=true;$('camb').textContent='웹캠 켜기'}else cam.start()};
+addEventListener('pagehide',()=>cam.stop());pool.start();new ResizeObserver(()=>pool.size()).observe($('pool'))}
+</script></body></html>
